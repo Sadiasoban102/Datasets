@@ -11,7 +11,6 @@ def main():
     df["adult_male"] = df.who == "man"
     df["deck"] = df.cabin.str[0].map(lambda s: np.nan if s == "T" else s)
     df["embark_town"] = df.embarked.map({"C": "Cherbourg", "Q": "Queenstown", "S": "Southampton"})
-    df["alive"] = df.survived.map({0: "no", 1: "yes"})
     df["alone"] = ~(df.parch + df.sibsp).astype(bool)
     df = df.drop(["name", "ticket", "cabin"], axis=1)
 
